@@ -1,0 +1,7 @@
+<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1a1a1a;line-height:1.5">
+  <h1 style="font-size:22px;margin:0 0 12px">Sign in</h1>
+  <p>Use the button below to sign in. There is no password to remember.</p>
+  <p style="margin:24px 0"><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email" style="background:#1a1a1a;color:#fff;padding:12px 20px;text-decoration:none;border-radius:6px;display:inline-block">Sign in</a></p>
+  <p>Or type this code on the sign-in page: <strong style="font-size:20px;letter-spacing:3px">{{ .Token }}</strong></p>
+  <p style="color:#666;font-size:13px">The link and code last one hour. If you didn't ask for this, you can ignore it.</p>
+</div>

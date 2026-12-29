@@ -1,0 +1,48 @@
+{
+  "name": "Plain",
+  "tagline": "How a real organisation runs on AI, one job at a time.",
+  "wordmark": "",
+  "fonts": {
+    "display": {
+      "family": "Inter",
+      "weights": [
+        700
+      ]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        600
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": [
+        400
+      ]
+    }
+  },
+  "colours": {
+    "bg": "#ffffff",
+    "surface": "#f5f5f4",
+    "ink": "#1c1c1a",
+    "muted": "#5c5c57",
+    "line": "#d9d9d5",
+    "accent": "#1f4e79",
+    "accentInk": "#ffffff",
+    "accent2": "#9a5b13",
+    "good": "#1d6b3f",
+    "warn": "#a13a1f"
+  },
+  "radius": {
+    "card": 8,
+    "button": 6
+  },
+  "headingWeight": 700,
+  "headingTracking": "-0.02em",
+  "headingCase": "none",
+  "hero": "split",
+  "videoList": "grid",
+  "header": "bar"
+}

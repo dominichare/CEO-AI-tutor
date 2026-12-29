@@ -1,0 +1,37 @@
+name: Check
+on: { pull_request: , push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run db:start
+      - name: Settings for the local database
+        run: |
+          npx supabase status -o env > /tmp/sb.env
+          get() { grep "^$1=" /tmp/sb.env | cut -d= -f2- | tr -d '"'; }
+          {
+            echo "SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$(get API_URL)"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(get PUBLISHABLE_KEY)"
+            echo "SUPABASE_SECRET_KEY=$(get SECRET_KEY)"
+            echo "ADMIN_EMAILS=admin@example.com"
+            echo "APP_SECRET=check-only"
+            echo "CRON_SECRET=check-only"
+            echo "SMTP_URL=smtp://127.0.0.1:54325"
+            echo "EMAIL_FROM=Test <news@example.com>"
+            echo "GOOGLE_CLIENT_ID=test"
+            echo "GOOGLE_CLIENT_SECRET=test"
+            echo "GOOGLE_API_TEST_ORIGIN=http://localhost:4010"
+            echo "COUNT_TEST_BROWSERS=1"
+          } > .env.local
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
