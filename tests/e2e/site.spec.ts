@@ -38,7 +38,7 @@ test.beforeAll(async () => {
   await fetch(`${google}/_reset`)
   await db.from('youtube_connection').delete().eq('id', true)
   await db.auth.admin.createUser({ email: 'admin@example.com', email_confirm: true })
-  await db.from('site_settings').update({ look: 'plain', legal_name: 'Test Ltd', legal_address: '1 Road', brand_name: 'Test brand' }).eq('id', true)
+  await db.from('site_settings').update({ look: 'plain', legal_name: 'Test Ltd', legal_address: '1 Road', brand_name: 'Test brand', subtitle: 'Useful words', search_title: 'Useful words for busy people', search_description: 'What a busy person finds here.' }).eq('id', true)
   await db.from('contacts').update({ marketing_consent: false }).eq('marketing_consent', true)
   const v = await db.from('videos').insert([{ number: N, slug: `live-${run}`, title: `Live ${run}`, status: 'published', summary: 'Sum' }, { number: N + 1, slug: `new-${run}`, title: `New ${run}`, status: 'production', summary: 'Next one' }]).select('id')
   ;[live, target] = v.data!.map((x) => x.id)
@@ -88,6 +88,16 @@ test('someone else can’t change a member’s record from the join form, and st
   await expect(page.getByRole('status')).toContainText('If that address belongs to a member')
 })
 
+test('the subtitle goes wherever people find the name', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle('Test brand: Useful words for busy people')
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', 'What a busy person finds here.')
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Test brand: Useful words for busy people')
+  await expect(page.locator('header .wordmark')).toContainText('Useful words')
+  await page.goto('/videos')
+  await expect(page).toHaveTitle('Videos | Test brand')
+})
+
 test('a mistake in a form keeps what was typed', async ({ page }) => {
   await page.goto('/work-with-us')
   await page.getByLabel('Your name').fill('Pat Lee')
@@ -99,15 +109,16 @@ test('a mistake in a form keeps what was typed', async ({ page }) => {
 })
 
 test('an enquiry becomes a person, a note and an opportunity', async ({ page }) => {
-  await page.goto('/work-with-us')
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Ask about the programme' }).click()
+  await expect(page.getByLabel("It's about")).toHaveValue('programme')
   await page.getByLabel('Your name').fill('Pat Lee')
   await page.getByLabel('Email').fill(`pat-${run}@example.com`)
-  await page.getByLabel("It's about").selectOption('sponsorship')
-  await page.getByLabel('What do you have in mind?').fill('We would like to sponsor three videos.')
+  await page.getByLabel('What do you have in mind?').fill('Three of our directors would like to join.')
   await page.getByRole('button', { name: 'Send' }).click()
   await expect(page.getByRole('status')).toContainText('Thank you')
   const { data } = await db.from('contacts').select('stage, marketing_consent, deals(kind, stage), contact_notes(body)').eq('email', `pat-${run}@example.com`).single()
-  expect(data).toMatchObject({ stage: 'lead', marketing_consent: false, deals: [{ kind: 'sponsorship', stage: 'new' }] })
+  expect(data).toMatchObject({ stage: 'lead', marketing_consent: false, deals: [{ kind: 'programme', stage: 'new' }] })
 })
 
 test('staff connect YouTube, upload through a dropped connection, publish, schedule and see the figures', async ({ page }) => {

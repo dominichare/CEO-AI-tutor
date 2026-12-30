@@ -24,7 +24,7 @@ input:not([type=checkbox],[type=radio]):not([type=hidden]):not([type=file]),sele
 .note{border-left:4px solid var(--good);background:var(--surface);padding:.7rem 1rem;width:100%}.note.bad{border-color:var(--warn)}.note[hidden]{display:none}
 /* header and footer */
 .top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;flex-wrap:wrap;gap:.25rem 2rem;align-items:center;justify-content:space-between;padding-block:.7rem}
-.wordmark{font:var(--h-weight) 1.35rem/1.1 var(--font-display);letter-spacing:var(--h-track);text-decoration:none;display:inline-flex}.wordmark svg{height:2.6rem;width:auto;display:block}
+.wordmark{font:var(--h-weight) 1.35rem/1.1 var(--font-display);letter-spacing:var(--h-track);text-decoration:none;display:inline-flex;flex-direction:column}.wordmark .subtitle{font:500 .85rem/1.3 var(--font-body);letter-spacing:0;margin-top:.25rem}.wordmark svg{height:2.6rem;width:auto;display:block}
 .top nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center}.top nav a:not(.button){min-height:2.75rem;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}.top nav a:not(.button):hover{text-decoration:underline}
 .top nav .button{min-height:2.75rem}
 [data-header=centred] .top .wrap,[data-header=masthead] .top .wrap{flex-direction:column}[data-header=masthead] .wordmark{font-size:clamp(2rem,6vw,4rem)}

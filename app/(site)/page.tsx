@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { JoinForm } from '@/components/join-form'
 import { VideoList } from '@/components/videos'
+import { Offers } from '@/components/offers'
 import { Headline } from '@/lib/headline'
 import { catalogue, getLook, getSettings, liveVideos } from '@/lib/site'
 import { getViewer } from '@/lib/supabase'
@@ -46,6 +47,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <Offers />
 
       {s.about && <section className="wrap band about"><h2>{s.presenter ? `Who is ${s.presenter}?` : 'Who is behind this?'}</h2>{s.about.split(/\n{2,}/).map((p) => <p key={p}>{p}</p>)}</section>}
 

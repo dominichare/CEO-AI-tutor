@@ -52,6 +52,7 @@ export default async function VideoPage({ params }: PageProps<'/videos/[slug]'>)
         </section>
       )}
       {next && <p className="next">Next: <Link href={`/videos/${next.slug}`}>{next.title}</Link></p>}
+      <p className="next">Want to do this with your team? <Link href="/work-with-us?about=workshop">Ask about a workshop</Link>.</p>
     </article>
   )
 }

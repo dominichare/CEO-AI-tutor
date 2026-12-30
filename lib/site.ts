@@ -5,7 +5,7 @@ import { userDb } from './supabase'
 import { cookies } from 'next/headers'
 import { findLook } from './looks'
 
-export type Settings = { brand_name: string; tagline: string; headline: string; intro: string; about: string; look: string; presenter: string; contact_email: string; legal_name: string; legal_address: string; currency: string }
+export type Settings = { brand_name: string; tagline: string; subtitle: string; search_title: string; search_description: string; headline: string; intro: string; about: string; look: string; presenter: string; contact_email: string; legal_name: string; legal_address: string; currency: string }
 export const getSettings = cache(async () => must(await (await userDb()).from('site_settings').select('*').single()) as Settings)
 
 /** Staff can preview a look for themselves before switching the site to it. */

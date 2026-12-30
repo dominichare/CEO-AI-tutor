@@ -217,7 +217,7 @@ export async function sendCampaign(_: FormState, f: FormData): Promise<FormState
 // ------------------------------------------------------------- settings
 export async function saveSettings(_: FormState, f: FormData): Promise<FormState> {
   const { db } = await requireAdmin()
-  const { error } = await db.from('site_settings').update(Object.fromEntries(['brand_name', 'tagline', 'headline', 'intro', 'presenter', 'about', 'contact_email', 'legal_name', 'legal_address'].map((k) => [k, str(f, k)]))).eq('id', true)
+  const { error } = await db.from('site_settings').update(Object.fromEntries(['brand_name', 'subtitle', 'search_title', 'search_description', 'tagline', 'headline', 'intro', 'presenter', 'about', 'contact_email', 'legal_name', 'legal_address'].map((k) => [k, str(f, k)]))).eq('id', true)
   if (!error) revalidatePath('/', 'layout')
   return outcome(error, 'Saved.', '/studio/settings')
 }
@@ -232,7 +232,7 @@ export async function chooseLook(_: FormState, f: FormData): Promise<FormState> 
   }
   store.delete('look-preview')
   const withWords = f.get('words') === 'yes' && look.slug !== 'plain'
-  const { error } = await db.from('site_settings').update({ look: look.slug, ...(withWords && { brand_name: look.name, tagline: look.tagline, headline: look.headline ?? '', ...(look.intro && { intro: look.intro }) }) }).eq('id', true)
+  const { error } = await db.from('site_settings').update({ look: look.slug, ...(withWords && { brand_name: look.name, tagline: look.tagline, ...(look.subtitle && { subtitle: look.subtitle }), ...(look.pageTitle && { search_title: look.pageTitle }), ...(look.description && { search_description: look.description }), headline: look.headline ?? '', ...(look.intro && { intro: look.intro }) }) }).eq('id', true)
   if (!error) revalidatePath('/', 'layout')
   return outcome(error, `The site now wears ${look.name}.`, '/studio/settings')
 }

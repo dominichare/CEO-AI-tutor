@@ -11,7 +11,9 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   if (!configured.database) return { title: 'Set-up' }
   const s = await getSettings()
-  return { metadataBase: new URL(env.siteUrl), title: { default: s.brand_name, template: `%s | ${s.brand_name}` }, description: s.tagline, icons: '/api/icon', openGraph: { siteName: s.brand_name, type: 'website' } }
+  // The subtitle says what this is and who it is for, which a name alone rarely does in search results.
+  const about = s.search_title || s.subtitle, full = about ? `${s.brand_name}: ${about}` : s.brand_name
+  return { metadataBase: new URL(env.siteUrl), title: { default: full, template: `%s | ${s.brand_name}` }, description: s.search_description || s.tagline, icons: '/api/icon', openGraph: { siteName: full, type: 'website' } }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

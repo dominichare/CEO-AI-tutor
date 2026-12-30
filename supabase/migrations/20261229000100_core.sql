@@ -279,6 +279,9 @@ create table public.site_settings (
   id            boolean primary key default true check (id),
   brand_name    text not null default 'Channel name to come' check (length(brand_name) between 1 and 60),
   tagline       text not null default 'How a real organisation runs on AI, one job at a time.' check (length(tagline) <= 160),
+  subtitle      text not null default '' check (length(subtitle) <= 70), -- beside the name: what it is and who it is for
+  search_title  text not null default '' check (length(search_title) <= 70), -- after the name in search results
+  search_description text not null default '' check (length(search_description) <= 200),
   headline      text not null default '' check (length(headline) <= 200), -- ~~struck out~~ and **emphasised**
   intro         text not null default 'Short, plain videos for people who run things. Each one shows a single job being done on screen, gives you the prompt to copy, and says what went wrong.',
   presenter     text not null default '',

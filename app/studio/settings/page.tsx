@@ -43,7 +43,7 @@ export default async function Settings({ searchParams }: PageProps<'/studio/sett
         <h2>Look</h2>
         <ActionForm action={chooseLook}>
           <div className="lookbox">{looks.map((l) => <label key={l.slug}><input type="radio" name="look" value={l.slug} defaultChecked={l.slug === s.look} required /> <strong>{l.name}</strong><br /><small>{l.tagline}</small><span className="swatches">{[l.colours.bg, l.colours.surface, l.colours.accent, l.colours.accent2, l.colours.ink].map((c, i) => <i key={i} style={{ background: c }} />)}</span></label>)}</div>
-          <Tick name="words" value="yes" defaultChecked>Use its name, headline and introduction too</Tick>
+          <Tick name="words" value="yes">Use its name, headline and introduction too</Tick>
           <p className="actions"><Submit name="do" value="use">Use this look</Submit><Submit quiet name="do" value="preview">Preview it, just for me</Submit></p>
         </ActionForm>
       </section>
@@ -51,7 +51,7 @@ export default async function Settings({ searchParams }: PageProps<'/studio/sett
       <section>
         <h2>Name and words</h2>
         <ActionForm action={saveSettings}>
-          <Field label="Name" name="brand_name" defaultValue={s.brand_name} required maxLength={60} /><Field label="Tagline" name="tagline" defaultValue={s.tagline} maxLength={160} />
+          <Field label="Name" name="brand_name" defaultValue={s.brand_name} required maxLength={60} /><Field label="Subtitle" name="subtitle" defaultValue={s.subtitle} maxLength={70} hint="Shown beside the name: what it is and who it is for." /><Field label="Search title" name="search_title" defaultValue={s.search_title} maxLength={70} hint="Follows the name in search results and when the site is shared, in the words people search for. Leave empty to use the subtitle." /><Field label="Search description" name="search_description" defaultValue={s.search_description} maxLength={200} hint="The sentence or two under the title in search results." /><Field label="Tagline" name="tagline" defaultValue={s.tagline} maxLength={160} />
           <Field label="Home page headline" name="headline" defaultValue={s.headline} maxLength={200} hint="Leave empty to use the tagline. ~~word~~ crosses a word out and **word** picks it out." /><Area label="Home page introduction" name="intro" defaultValue={s.intro} />
           <Field label="Presenter" name="presenter" defaultValue={s.presenter} /><Area label="About the presenter" name="about" defaultValue={s.about} rows={6} />
           <Field label="Contact email" name="contact_email" type="email" defaultValue={s.contact_email} /><Field label="Legal name" name="legal_name" defaultValue={s.legal_name} hint="You or your company, as the people responsible for members’ data." /><Field label="Postal address" name="legal_address" defaultValue={s.legal_address} />

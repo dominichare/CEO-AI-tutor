@@ -7,6 +7,10 @@ const font = z.object({ family: z.string().regex(/^[A-Za-z0-9 ]+$/), weights: z.
 export const lookSchema = z.object({
   name: z.string().min(1),
   tagline: z.string(),
+  subtitle: z.string().max(70).optional(),
+  /** May carry a name in front, as in "Name: AI for everyone". Only the part after it is kept, so the name stays in one place. */
+  pageTitle: z.string().optional().transform((t) => t?.replace(/^[^:]*:\s*/, '')),
+  description: z.string().max(200).optional(),
   headline: z.string().optional(),
   intro: z.string().optional(),
   wordmark: z.string().default(''),
