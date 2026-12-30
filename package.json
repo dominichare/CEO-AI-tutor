@@ -1,0 +1,40 @@
+{
+  "name": "ceo-ai-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "db:start": "supabase start -x studio,realtime,edge-runtime,logflare,vector,imgproxy,postgres-meta,supavisor",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "looks": "tsx --env-file-if-exists=.env.local scripts/import-looks.mts",
+    "content": "tsx --env-file-if-exists=.env.local scripts/import-content.mts",
+    "demo": "tsx --env-file-if-exists=.env.local scripts/demo-data.mts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "supabase": "^3.8.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
